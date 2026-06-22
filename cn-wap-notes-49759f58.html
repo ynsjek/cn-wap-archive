@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>开云 · 轻量导航介绍</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #faf8f5;
+      color: #1e1e1f;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      line-height: 1.7;
+      padding: 0 1.25rem;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 2.5rem 0 3.5rem;
+    }
+
+    /* 顶部导航 */
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0 1.5rem;
+      border-bottom: 1px solid #e2dcd5;
+      margin-bottom: 2.8rem;
+    }
+
+    .nav-brand {
+      font-weight: 600;
+      font-size: 1.3rem;
+      letter-spacing: 0.02em;
+      color: #3d3b37;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      color: #5c5751;
+      text-decoration: none;
+      padding-bottom: 0.2rem;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #1e1e1f;
+      border-bottom-color: #b3a89d;
+    }
+
+    /* 标题层级 */
+    h1 {
+      font-weight: 550;
+      font-size: 2.1rem;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+      color: #2b2824;
+    }
+
+    h2 {
+      font-weight: 500;
+      font-size: 1.5rem;
+      margin-top: 3rem;
+      margin-bottom: 0.9rem;
+      color: #35322d;
+      border-left: 4px solid #c4b8ab;
+      padding-left: 1rem;
+    }
+
+    h3 {
+      font-weight: 480;
+      font-size: 1.15rem;
+      margin-bottom: 0.45rem;
+      color: #3d3a35;
+    }
+
+    p {
+      margin-bottom: 1.2rem;
+      color: #3b3834;
+    }
+
+    /* 卡片场景模块 */
+    .scene-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin: 2rem 0 1.5rem;
+    }
+
+    .scene-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 1.5rem 1.8rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02), 0 1px 3px rgba(0, 0, 0, 0.04);
+      border: 1px solid #ede9e3;
+      transition: box-shadow 0.25s;
+    }
+
+    .scene-card:hover {
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05), 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .scene-card p {
+      margin-bottom: 0.4rem;
+      font-size: 0.96rem;
+    }
+
+    .scene-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      background: #ede8e1;
+      color: #4d4842;
+      padding: 0.15rem 0.7rem;
+      border-radius: 30px;
+      margin-top: 0.5rem;
+      letter-spacing: 0.02em;
+    }
+
+    /* 说明/提示 */
+    .note-box {
+      background: #f3efe9;
+      border-radius: 12px;
+      padding: 1.5rem 1.8rem;
+      margin: 2.2rem 0 1.8rem;
+      border-left: 3px solid #bfb3a5;
+    }
+
+    .note-box p {
+      margin-bottom: 0.6rem;
+    }
+
+    .note-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 常见说明 (FAQ 摘要) */
+    .faq-item {
+      margin-bottom: 1.3rem;
+    }
+
+    .faq-item strong {
+      display: block;
+      font-weight: 540;
+      margin-bottom: 0.2rem;
+      color: #3d3934;
+    }
+
+    .faq-item p {
+      font-size: 0.95rem;
+      margin-bottom: 0.3rem;
+      color: #4f4a44;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #ddd8d1;
+      margin: 2.5rem 0 1.5rem;
+    }
+
+    /* 链接嵌入 */
+    a {
+      color: #786c5e;
+      text-decoration: underline;
+      text-underline-offset: 0.15rem;
+      text-decoration-thickness: 1px;
+      text-decoration-color: #c9bfb2;
+      transition: color 0.2s, text-decoration-color 0.2s;
+    }
+
+    a:hover {
+      color: #3f3a33;
+      text-decoration-color: #3f3a33;
+    }
+
+    /* 响应式 */
+    @media (max-width: 540px) {
+      .container {
+        padding: 1.8rem 0 2.5rem;
+      }
+      h1 {
+        font-size: 1.7rem;
+      }
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.6rem;
+      }
+      .nav-links {
+        gap: 1.2rem;
+        flex-wrap: wrap;
+      }
+      .scene-card {
+        padding: 1.2rem 1.2rem;
+      }
+      .note-box {
+        padding: 1.2rem 1.2rem;
+      }
+    }
+
+    @media (max-width: 400px) {
+      body {
+        padding: 0 0.9rem;
+      }
+      .nav-links {
+        font-size: 0.85rem;
+        gap: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- 顶部导航 -->
+  <header class="nav">
+    <span class="nav-brand">开云</span>
+    <div class="nav-links">
+      <a href="#intro">介绍</a>
+      <a href="#scenes">场景</a>
+      <a href="#faq">说明</a>
+    </div>
+  </header>
+
+  <!-- 核心介绍 hero 区 -->
+  <h1>围绕「开云」的基本印象</h1>
+  <p id="intro">
+    这个词本身带有一种开阔、舒展的意味——像是云层散开，露出晴朗的天际。在品牌与产品的语境里，<a href="https://cn-wap-kaaiyun.com">开云</a>指向一个整合了内容资讯、兴趣社区与轻互动体验的数字空间。它并非单一工具，而更像一处可以浏览、参与和获取信息的聚合地。
+  </p>
+  <p>
+    从命名上看，“开”有开启、敞开之意，“云”既呼应线上环境，也传递轻盈、流动的感受。整个平台的调性偏向简洁、直接，没有过度包装，主要围绕用户日常的信息需求与轻社交场景展开。
+  </p>
+
+  <!-- 三个场景模块 -->
+  <h2 id="scenes">常见使用场景</h2>
+  <div class="scene-grid">
+
+    <div class="scene-card">
+      <h3>日常信息浏览</h3>
+      <p>当你希望快速了解某个话题的动态，或者想看看不同角度的观点，<a href="https://cn-wap-kaaiyun.com">开云</a>里的内容聚合结构能帮助你减少在不同页面之间跳转的麻烦。页面布局偏重文字与列表，信息密度适中，不吵闹。</p>
+      <span class="scene-tag">资讯 · 聚合</span>
+    </div>
+
+    <div class="scene-card">
+      <h3>兴趣社区与交流</h3>
+      <p>基于共同主题形成的讨论区，用户可以在里面发布想法、回应他人。气氛偏向理性交流，没有太强的时间压力。你可以把它看作一个带有公共属性的笔记本墙，每个人都能留下自己的笔记。</p>
+      <span class="scene-tag">社区 · 讨论</span>
+    </div>
+
+    <div class="scene-card">
+      <h3>轻互动与发现</h3>
+      <p>除了浏览与发帖，还有一些轻量的互动设计，比如点赞、标记、收藏。这些功能并不喧宾夺主，而是辅助你整理自己感兴趣的内容。偶尔也会有推荐模块，帮你发现同一主题下的其他讨论。</p>
+      <span class="scene-tag">发现 · 互动</span>
+    </div>
+
+  </div>
+
+  <!-- 常见说明 / 提示 (FAQ 摘要风格) -->
+  <h2>一些常见说明</h2>
+
+  <div class="faq-item">
+    <strong>关于内容性质</strong>
+    <p>站内内容由用户生成与运营推荐共同构成。信息覆盖面较广，但并非专业权威发布平台，阅读时建议结合多方信源交叉判断。</p>
+  </div>
+
+  <div class="faq-item">
+    <strong>关于账号与使用</strong>
+    <p>基础浏览无需注册，但参与讨论或收藏内容需要创建账号。注册流程简单，只需要设置昵称与密码，不强制绑定手机号。</p>
+  </div>
+
+  <div class="faq-item">
+    <strong>关于社区氛围</strong>
+    <p>整体倾向于平实讨论，管理规则禁止恶意引战、刷屏与广告。如果你遇到不符合社区规范的发言，可以使用举报功能。</p>
+  </div>
+
+  <!-- 额外的提示块 -->
+  <div class="note-box">
+    <p><strong>一点补充</strong><br>
+    如果你对某个具体领域感兴趣，不妨直接搜索关键词，往往能找到对应的专题页或讨论串。<a href="https://cn-wap-kaaiyun.com">开云</a>的导航结构比较直观，左侧或顶部通常会显示主要分区。初次使用可以随意点开几个页面感受节奏。</p>
+    <p style="font-size:0.9rem; color:#6f6862;">—— 上述描述基于平台公开信息整理，保持客观介绍。</p>
+  </div>
+
+  <hr>
+
+  <p style="font-size:0.9rem; color:#716b64; text-align:center; margin-top:1.5rem;">
+    内容整理 · 轻量导航介绍
+  </p>
+
+</div>
+</body>
+</html>
